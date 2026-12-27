@@ -12,27 +12,19 @@ export function ResearchSection() {
       className="relative z-10 border-b border-white/[0.08] bg-[#070709] px-6 py-24 sm:px-10 md:py-32"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-14 flex flex-col justify-between gap-5 border-b border-white/[0.08] pb-7 md:flex-row md:items-end">
-          <div>
-            <MaskedReveal>
-              <p className="font-mono text-[11px] tracking-[0.22em] text-[#e2b96f]/85 uppercase tabular-nums">
-                CH. 04 // SCHOLARSHIP &amp; ADVISORY LEDGER
-              </p>
-            </MaskedReveal>
-            <MaskedReveal delay={0.08}>
-              <h2
-                id="heading-research"
-                className="mt-2.5 font-serif text-4xl font-normal tracking-[-0.02em] text-[#f5f5f7] sm:text-5xl"
-              >
-                Academic Inquiry &amp; Clinical Outcomes
-              </h2>
-            </MaskedReveal>
-          </div>
-          <MaskedReveal delay={0.14}>
-            <p className="max-w-sm text-sm leading-relaxed text-white/55">
-              Active electrophysiology synthesis, inpatient clinical research,
-              and quantitative laboratory work.
+        <div className="mb-14 flex flex-col items-center border-b border-white/[0.08] pb-7 text-center">
+          <MaskedReveal>
+            <p className="font-mono text-[11px] tracking-[0.22em] text-[#e2b96f]/85 uppercase tabular-nums">
+              CH. 04 // SCHOLARSHIP &amp; ADVISORY LEDGER
             </p>
+          </MaskedReveal>
+          <MaskedReveal delay={0.08}>
+            <h2
+              id="heading-research"
+              className="mt-2.5 font-serif text-4xl font-normal tracking-[-0.02em] text-[#f5f5f7] sm:text-5xl"
+            >
+              Academic Inquiry &amp; Clinical Outcomes
+            </h2>
           </MaskedReveal>
         </div>
 

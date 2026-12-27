@@ -561,28 +561,19 @@ export function StoryTimeline() {
     >
       <div className="mx-auto max-w-6xl">
         {/* Section Header with Staggered Mask-Reveal Typography */}
-        <div className="mb-14 flex flex-col justify-between gap-5 border-b border-white/[0.08] pb-7 md:flex-row md:items-end">
-          <div>
-            <MaskedReveal>
-              <p className="font-mono text-[11px] tracking-[0.22em] text-[#34d399]/85 uppercase tabular-nums">
-                CH. 03 // CLINICAL &amp; RESEARCH JOURNEY
-              </p>
-            </MaskedReveal>
-            <MaskedReveal delay={0.08}>
-              <h2
-                id="heading-story"
-                className="mt-2.5 font-serif text-4xl font-normal tracking-[-0.02em] text-[#f5f5f7] sm:text-5xl"
-              >
-                From Bench Hemodynamics to Intracardiac Mapping
-              </h2>
-            </MaskedReveal>
-          </div>
-          <MaskedReveal delay={0.14}>
-            <p className="max-w-sm text-sm leading-relaxed text-white/55">
-              Four chapters tracing quantitative physiology, inpatient
-              clerkships, browser-native MedEd software, and the road to Cardiac
-              Electrophysiology.
+        <div className="mb-14 flex flex-col items-center border-b border-white/[0.08] pb-7 text-center">
+          <MaskedReveal>
+            <p className="font-mono text-[11px] tracking-[0.22em] text-[#34d399]/85 uppercase tabular-nums">
+              CH. 03 // CLINICAL &amp; RESEARCH JOURNEY
             </p>
+          </MaskedReveal>
+          <MaskedReveal delay={0.08}>
+            <h2
+              id="heading-story"
+              className="mt-2.5 font-serif text-4xl font-normal tracking-[-0.02em] text-[#f5f5f7] sm:text-5xl"
+            >
+              From Bench Hemodynamics to Intracardiac Mapping
+            </h2>
           </MaskedReveal>
         </div>
 

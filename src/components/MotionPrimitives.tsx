@@ -1,5 +1,6 @@
 import {
   motion,
+  useInView,
   useMotionValue,
   useSpring,
   type HTMLMotionProps,
@@ -82,12 +83,14 @@ export function MaskedReveal({
   className = '',
   ...rest
 }: MaskedRevealProps) {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const isInView = useInView(containerRef, { once: true, amount: 0.1 })
+
   return (
-    <div className="overflow-hidden">
+    <div ref={containerRef} className="overflow-hidden">
       <motion.div
         initial={{ y: 24, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
+        animate={isInView ? { y: 0, opacity: 1 } : { y: 24, opacity: 0 }}
         transition={{
           duration: 0.62,
           delay,

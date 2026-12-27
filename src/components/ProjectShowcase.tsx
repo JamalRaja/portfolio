@@ -242,27 +242,19 @@ export function ProjectShowcase() {
       <LayoutGroup>
         <div className="mx-auto max-w-6xl">
           {/* Section Header */}
-          <div className="mb-14 flex flex-col justify-between gap-5 border-b border-white/[0.08] pb-7 md:flex-row md:items-end">
-            <div>
-              <MaskedReveal>
-                <p className="font-mono text-[11px] tracking-[0.22em] text-[#e2b96f]/85 uppercase tabular-nums">
-                  CH. 02 // CLINICAL TOOLS &amp; SIMULATORS
-                </p>
-              </MaskedReveal>
-              <MaskedReveal delay={0.08}>
-                <h2
-                  id="heading-tools"
-                  className="mt-2.5 font-serif text-4xl font-normal tracking-[-0.02em] text-[#f5f5f7] sm:text-5xl"
-                >
-                  Spatial Instruments for Modern Medical Training
-                </h2>
-              </MaskedReveal>
-            </div>
-            <MaskedReveal delay={0.14}>
-              <p className="max-w-sm font-sans text-sm leading-relaxed text-white/55">
-                Select any module to expand its clinical rationale, underlying
-                simulation architecture, and live interactive environment.
+          <div className="mb-14 flex flex-col items-center border-b border-white/[0.08] pb-7 text-center">
+            <MaskedReveal>
+              <p className="font-mono text-[11px] tracking-[0.22em] text-[#e2b96f]/85 uppercase tabular-nums">
+                CH. 02 // CLINICAL TOOLS &amp; SIMULATORS
               </p>
+            </MaskedReveal>
+            <MaskedReveal delay={0.08}>
+              <h2
+                id="heading-tools"
+                className="mt-2.5 font-serif text-4xl font-normal tracking-[-0.02em] text-[#f5f5f7] sm:text-5xl"
+              >
+                Spatial Instruments for Modern Medical Training
+              </h2>
             </MaskedReveal>
           </div>
 
