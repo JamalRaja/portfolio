@@ -1,6 +1,6 @@
 # Jamal Raja — Interactive EP & MedEd Story Portfolio
 
-Interactive clinical workstation portfolio for **Jamal Raja** (MD Candidate, Class of 2028 · Aspiring Cardiac Electrophysiologist).
+Interactive clinical workstation portfolio for **Jamal Raja** (MD Candidate, Class of 2028 · Medical Education & Cardiac Electrophysiology).
 
 ## Stack
 - **Vite + React + TypeScript + Tailwind CSS**

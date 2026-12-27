@@ -1,9 +1,22 @@
 import { motion } from 'framer-motion'
 import { portfolioData } from '../data/portfolio'
 import { CLINICAL_EASE, MaskedReveal } from './MotionPrimitives'
+import { useLenis } from './SmoothScrollProvider'
 
 export function ResearchSection() {
+  const lenis = useLenis()
   const { research } = portfolioData
+
+  const handleJumpContact = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    const target = document.getElementById('contact')
+    if (!target) return
+    event.preventDefault()
+    if (lenis) {
+      lenis.scrollTo(target)
+    } else {
+      target.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
 
   return (
     <section
@@ -25,6 +38,16 @@ export function ResearchSection() {
             >
               Academic Inquiry &amp; Clinical Outcomes
             </h2>
+          </MaskedReveal>
+          <MaskedReveal delay={0.14}>
+            <a
+              href="#contact"
+              onClick={handleJumpContact}
+              className="mt-5 inline-flex items-center gap-2.5 border border-white/[0.09] bg-[#111114] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] text-white/70 uppercase transition-colors hover:border-[#34d399]/45 hover:text-[#f5f5f7]"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#34d399]" />
+              <span>Open to Research Opportunities · Cardiac EP &amp; MedEd</span>
+            </a>
           </MaskedReveal>
         </div>
 

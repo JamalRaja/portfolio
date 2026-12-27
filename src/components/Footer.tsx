@@ -55,7 +55,10 @@ export function Footer() {
   }
 
   return (
-    <footer className="relative z-10 bg-[#070709] px-6 pt-20 pb-16 sm:px-10 md:pt-24 md:pb-24">
+    <footer
+      id="contact"
+      className="relative z-10 bg-[#070709] px-6 pt-20 pb-16 sm:px-10 md:pt-24 md:pb-24"
+    >
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 gap-10 border-b border-white/[0.08] pb-14 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -70,15 +73,13 @@ export function Footer() {
                 education.
               </h2>
             </MaskedReveal>
-
-            {/* Understated "Off the Wards" line */}
-            <p className="mt-6 max-w-xl border-l border-white/[0.12] pl-4 text-sm leading-relaxed text-white/50">
-              {footer.offTheWards}
-            </p>
           </div>
 
           {/* One-Click Email Copy Pill with Magnetic Hover */}
-          <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end">
+          <div className="flex flex-col items-start gap-3.5 lg:col-span-5 lg:items-end">
+            <p className="text-xs leading-relaxed text-white/55 lg:text-right sm:text-[13px]">
+              Open to Cardiac EP &amp; MedEd research collaborations.
+            </p>
             <Magnetic>
               <button
                 type="button"
@@ -152,6 +153,11 @@ export function Footer() {
             </button>
           </div>
         </div>
+
+        {/* Quiet clinical educational disclaimer */}
+        <p className="mt-7 border-t border-white/[0.06] pt-5 font-mono text-[10px] tracking-[0.14em] text-white/28 md:pr-52">
+          Educational tools only · Not for clinical diagnosis or patient care.
+        </p>
       </div>
     </footer>
   )

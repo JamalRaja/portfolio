@@ -98,7 +98,7 @@ export interface PortfolioData {
 
 const profile: ProfileData = {
   name: 'Jamal Raja',
-  role: 'MD Candidate, Class of 2028 · Aspiring Cardiac Electrophysiologist',
+  role: 'MD Candidate, Class of 2028 · Medical Education & Cardiac Electrophysiology',
   location: 'NJ / NYC',
   email: 'jraja3@sgu.edu',
   github: 'https://github.com/JamalRaja',
@@ -129,7 +129,8 @@ export const portfolioData: PortfolioData = {
     headline: 'Building the spatial tools I wished existed in medical school',
     secondaryStatement:
       'Bridging surface ECGs, intracardiac anatomy, and clinical education.',
-    secondaryCredentials: "MD '28 · Aspiring Cardiac Electrophysiologist.",
+    secondaryCredentials:
+      'MD Candidate, Class of 2028 · Medical Education & Cardiac Electrophysiology',
     scrollPrompt: 'SCROLL TO DIVE IN',
     telemetry: {
       systemId: 'JR // EP-ATLAS v1.0',

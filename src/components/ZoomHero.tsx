@@ -1,4 +1,9 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion'
 import { ArrowDown } from 'lucide-react'
 import { useRef } from 'react'
 import { portfolioData } from '../data/portfolio'
@@ -21,7 +26,99 @@ const DEGREE_TICKS = Array.from({ length: 24 }, (_, index) => {
   }
 })
 
-export function ZoomHero() {
+function StaticReducedHero() {
+  const { hero } = portfolioData
+
+  return (
+    <section
+      id="intro"
+      data-reduced-motion="true"
+      aria-label="Cardiac electrophysiology introduction"
+      className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#070709] px-6 pt-28 pb-20 sm:px-10 sm:pt-32 sm:pb-24"
+    >
+      {/* Subtle static radial fluoroscopy illumination */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 50%, rgba(122, 168, 184, 0.065) 0%, rgba(226, 185, 111, 0.028) 26%, rgba(7, 7, 9, 0) 64%)',
+        }}
+      />
+
+      {/* Workstation perimeter hairline frame */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-4 top-16 bottom-4 z-10 flex flex-col justify-end border border-white/[0.06] sm:inset-x-6 sm:top-[68px] sm:bottom-6"
+      >
+        <div className="flex items-end justify-between px-4 py-3 sm:px-5 sm:py-3.5">
+          <div className="hidden items-center gap-3 font-mono text-[10px] tracking-[0.18em] text-white/32 uppercase tabular-nums md:flex">
+            <span>{hero.telemetry.conductionAxis}</span>
+            <span className="text-white/15">·</span>
+            <span>{hero.telemetry.sweepSpec}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Subtle static fluoroscopy rings behind copy */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 800 800"
+        className="pointer-events-none absolute h-[min(78vh,82vw,680px)] w-[min(78vh,82vw,680px)] opacity-35"
+        fill="none"
+      >
+        <circle
+          cx="400"
+          cy="400"
+          r="324"
+          stroke="rgba(255,255,255,0.09)"
+          strokeWidth="1"
+        />
+        <circle
+          cx="400"
+          cy="400"
+          r="254"
+          stroke="rgba(122,168,184,0.16)"
+          strokeWidth="0.9"
+          strokeDasharray="3 7"
+        />
+        <circle
+          cx="400"
+          cy="400"
+          r="182"
+          stroke="rgba(226,185,111,0.14)"
+          strokeWidth="0.85"
+        />
+      </svg>
+
+      {/* Clean static editorial hero layout */}
+      <div className="relative z-20 mx-auto flex max-w-3xl flex-col items-center text-center">
+        <p className="font-mono text-[10px] tracking-[0.26em] text-[#e2b96f]/85 uppercase sm:text-[11px]">
+          {hero.kicker}
+        </p>
+        <h1 className="mt-3 font-serif text-5xl font-normal tracking-[-0.02em] text-[#f5f5f7] sm:text-6xl md:text-[4.5rem] md:leading-none">
+          {hero.name}
+        </h1>
+        <p className="mt-5 max-w-2xl font-serif text-2xl font-normal tracking-[-0.015em] text-[#ededf0]/92 sm:text-3xl md:text-[2.35rem] md:leading-[1.16]">
+          {hero.headline}
+        </p>
+
+        <div className="my-8 h-px w-12 bg-[#e2b96f]/65" />
+
+        <h2 className="font-serif text-2xl font-normal leading-[1.2] tracking-[-0.015em] text-[#f5f5f7]/95 sm:text-3xl md:text-4xl">
+          Bridging surface ECGs,{' '}
+          <span className="italic text-[#f2d69f]">intracardiac anatomy</span>,
+          and clinical education.
+        </h2>
+        <p className="mt-6 border-t border-white/[0.08] pt-5 font-mono text-xs tracking-[0.18em] text-white/65 uppercase tabular-nums sm:text-[13px]">
+          {hero.secondaryCredentials}
+        </p>
+      </div>
+    </section>
+  )
+}
+
+function InteractiveZoomHero() {
   const containerRef = useRef<HTMLElement>(null)
   const { hero } = portfolioData
 
@@ -109,18 +206,8 @@ export function ZoomHero() {
         {/* Workstation perimeter hairline frame & clinical telemetry HUD (cleared below fixed top bar) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-4 top-16 bottom-4 z-20 flex flex-col justify-between border border-white/[0.06] sm:inset-x-6 sm:top-[68px] sm:bottom-6"
+          className="pointer-events-none absolute inset-x-4 top-16 bottom-4 z-20 flex flex-col justify-end border border-white/[0.06] sm:inset-x-6 sm:top-[68px] sm:bottom-6"
         >
-          <div className="flex items-start justify-between px-4 py-3 sm:px-5 sm:py-3.5">
-            <div className="flex items-center gap-2.5 font-mono text-[10px] tracking-[0.2em] text-white/40 uppercase tabular-nums sm:text-[11px]">
-              <span className="h-1 w-1 rounded-full bg-[#e2b96f]/75" />
-              <span>{hero.telemetry.systemId}</span>
-            </div>
-            <div className="hidden font-mono text-[10px] tracking-[0.18em] text-white/32 uppercase tabular-nums sm:block sm:text-[11px]">
-              {hero.telemetry.projection}
-            </div>
-          </div>
-
           <div className="flex items-end justify-between px-4 py-3 sm:px-5 sm:py-3.5">
             <div className="hidden items-center gap-3 font-mono text-[10px] tracking-[0.18em] text-white/32 uppercase tabular-nums md:flex">
               <span>{hero.telemetry.conductionAxis}</span>
@@ -751,4 +838,9 @@ export function ZoomHero() {
       </div>
     </section>
   )
+}
+
+export function ZoomHero() {
+  const prefersReducedMotion = useReducedMotion()
+  return prefersReducedMotion ? <StaticReducedHero /> : <InteractiveZoomHero />
 }

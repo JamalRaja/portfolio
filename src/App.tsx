@@ -1,3 +1,5 @@
+import { Analytics } from '@vercel/analytics/react'
+import { MotionConfig } from 'framer-motion'
 import { Footer } from './components/Footer'
 import { ProjectShowcase } from './components/ProjectShowcase'
 import { ResearchSection } from './components/ResearchSection'
@@ -8,16 +10,19 @@ import { ZoomHero } from './components/ZoomHero'
 
 function App() {
   return (
-    <SmoothScrollProvider>
-      <TelemetryHud />
-      <main className="min-h-screen w-full bg-[#070709] text-[#ededf0]">
-        <ZoomHero />
-        <ProjectShowcase />
-        <StoryTimeline />
-        <ResearchSection />
-        <Footer />
-      </main>
-    </SmoothScrollProvider>
+    <MotionConfig reducedMotion="user">
+      <SmoothScrollProvider>
+        <TelemetryHud />
+        <main className="min-h-screen w-full bg-[#070709] text-[#ededf0]">
+          <ZoomHero />
+          <ProjectShowcase />
+          <StoryTimeline />
+          <ResearchSection />
+          <Footer />
+        </main>
+        <Analytics />
+      </SmoothScrollProvider>
+    </MotionConfig>
   )
 }
 
