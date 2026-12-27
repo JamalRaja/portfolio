@@ -150,7 +150,7 @@ export const portfolioData: PortfolioData = {
       year: '2026',
       liveUrl: 'https://ep-sandbox.vercel.app/',
       githubUrl: 'https://github.com/JamalRaja/ep-sandbox',
-      previewImage: '/previews/ep-sandbox.svg',
+      previewImage: '/previews/ep-sandbox.png',
       theProblem:
         'Medical students learn EP as static 2D ECG strips without ever seeing how intracardiac anatomy translates to LAO/RAO fluoroscopy, how myocardial scar creates reentry circuits, or where CIED leads physically sit.',
       theArchitecture:
@@ -173,7 +173,7 @@ export const portfolioData: PortfolioData = {
       year: '2026',
       liveUrl: 'https://surgshelf-or-prep.vercel.app/',
       githubUrl: 'https://github.com/JamalRaja/surgshelf-or-prep',
-      previewImage: '/previews/blade-and-boards.svg',
+      previewImage: '/previews/blade-and-boards.png',
       theProblem:
         'Third-year students scrub into OR cases juggling scattered anatomy atlases, operative steps, and NBME shelf algorithms—without a single visual tool connecting what they see in the OR to what gets tested.',
       theArchitecture:

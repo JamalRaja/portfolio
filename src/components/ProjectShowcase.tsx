@@ -45,8 +45,8 @@ function ProjectCard({
     offset: ['start end', 'end start'],
   })
 
-  // GPU-only vertical parallax inside the 16:9 viewport frame
-  const imageY = useTransform(scrollYProgress, [0, 1], ['-6.5%', '6.5%'])
+  // GPU-only vertical parallax inside the 16:9 viewport frame (subtle bleed to preserve real UI edges)
+  const imageY = useTransform(scrollYProgress, [0, 1], ['-3.5%', '3.5%'])
   const isReversed = index % 2 === 1
 
   return (
@@ -85,7 +85,7 @@ function ProjectCard({
           >
             <motion.div
               style={{ y: imageY }}
-              className="h-full w-full scale-[1.14] will-change-transform"
+              className="h-full w-full scale-[1.07] will-change-transform"
             >
               <img
                 src={project.previewImage}
