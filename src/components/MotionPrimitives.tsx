@@ -87,7 +87,7 @@ export function MaskedReveal({
   const isInView = useInView(containerRef, { once: true, amount: 0.1 })
 
   return (
-    <div ref={containerRef} className="overflow-hidden">
+    <div ref={containerRef} className="overflow-hidden pb-2.5 -mb-2.5">
       <motion.div
         initial={{ y: 24, opacity: 0 }}
         animate={isInView ? { y: 0, opacity: 1 } : { y: 24, opacity: 0 }}
